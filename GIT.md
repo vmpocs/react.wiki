@@ -151,3 +151,27 @@ When you have conflicts during merging:
 - **Pro Git Book:** [Pro Git](https://git-scm.com/book/en/v2) by Scott Chacon and Ben Straub
 
 By getting comfortable with these commands and best practices, you'll be well on your way to mastering Git and managing your version control effectively.
+
+# Advanced Commands
+
+1. **git rebase**: Rewrites commit history by moving, combining, or deleting commits. It's often used to maintain a clean and linear history.
+
+2. **git cherry-pick**: Selects a specific commit (or multiple commits) from one branch and applies it to another. It's useful for applying specific changes without merging entire branches.
+
+3. **git reflog**: Shows a log of all Git actions, including commits, merges, and resets, even if they're not referenced by any branch. Useful for recovering lost commits or changes.
+
+4. **git bisect**: Helps in finding the commit that introduced a bug by performing a binary search through the commit history. It's particularly useful for large projects with complex histories.
+
+5. **git stash**: Temporarily shelves changes that are not ready to be committed, allowing you to switch branches or perform other operations. It's handy for saving work temporarily without committing changes.
+
+6. **git submodule**: Manages external repositories within your main repository. Submodules allow you to include other projects as dependencies and track their versions independently.
+
+7. **git filter-branch**: Rewrites the commit history by applying custom filters. It's useful for removing sensitive data, rewriting author names or emails, or splitting a repository into multiple repositories.
+
+8. **git clean**: Removes untracked files from the working directory. It's helpful for cleaning up files that are not being tracked by Git.
+
+9. **git worktree**: Allows you to work with multiple working directories (worktrees) within a single Git repository. It's useful for working on different branches simultaneously without switching back and forth.
+
+10. **git revert**: Creates a new commit that undoes the changes introduced by a previous commit. It's a safer alternative to git reset when you want to undo changes while preserving the commit history.
+
+These are just a few examples of advanced Git commands. As with any powerful tool, it's important to understand how these commands work and use them carefully to avoid unintended consequences.
