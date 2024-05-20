@@ -117,7 +117,7 @@ So, while using a Projection Expression reduces the amount of data transferred o
 
 That's correct. DynamoDB does not have a built-in feature that allows you to read only specific attributes from a JSON document without loading the entire item. When you retrieve data from DynamoDB, the entire item is fetched from the storage layer into memory, and then any specified Projection Expression is applied to filter out the unwanted attributes before returning the result to your application.
 
-#Read Performance
+# Read Performance
 While DynamoDB allows you to specify a Projection Expression to retrieve only specific attributes, it doesn't change the underlying behavior of fetching the entire item from storage. This means that if your DynamoDB items contain a large number of attributes, you may still incur the cost of fetching the entire item even if you're only interested in a subset of attributes.
 
 To optimize performance and cost efficiency, you can consider strategies such as:
@@ -128,7 +128,7 @@ To optimize performance and cost efficiency, you can consider strategies such as
 
 By carefully designing your data model and access patterns, you can optimize the performance and cost-effectiveness of reading data from DynamoDB.
 
-##Frequently accessed attributes
+## Frequently accessed attributes
 Yes, that's correct. If you frequently access a subset of attributes from a DynamoDB item, it can be beneficial to group these attributes together within a single document (or item) in DynamoDB. This approach allows you to efficiently retrieve the specific attributes you need without incurring the overhead of fetching unnecessary data.
 
 By organizing your data into smaller, more focused documents, you can optimize your data access patterns and reduce the amount of data transferred over the network. This can lead to improved performance and cost efficiency, especially if you have a high volume of requests or if your DynamoDB items contain a large number of attributes.
@@ -273,7 +273,7 @@ Here are some key points about LSI:
 
 4. **Use Cases**: LSIs are useful in scenarios where you frequently query data based on different sort criteria within a partition. For example, if you have a table of user data partitioned by country, you could create an LSI with a sort key on user registration date to quickly retrieve users registered within a specific country and within a certain date range.
 
-#Local Secondary Index
+# Local Secondary Index
 
 LSIs provide a powerful way to optimize data access patterns in DynamoDB by allowing you to efficiently query data based on alternative sort keys within the same partition. However, it's important to carefully consider your access patterns and use cases before creating LSIs, as they have certain limitations and can impact the performance and cost of your DynamoDB table.
 
@@ -355,7 +355,7 @@ If you want to retrieve the top 100 or 200 items sorted by the latest timestamp,
 
 Keep in mind that this approach may not be the most efficient, especially for large tables, because it requires scanning the entire table and sorting the results in memory. If your table is large, consider using a Query operation with a Global Secondary Index (GSI) that includes the timestamp attribute as a sort key. This allows you to efficiently query and retrieve items sorted by timestamp without scanning the entire table.
 
-#Accessing the latest items
+# Accessing the latest items
 The best way to get the latest N items from a DynamoDB table depends on your specific use case and access patterns. Here are a few approaches you can consider:
 
 1. **Global Secondary Index (GSI) with Reverse Sort Order**:
